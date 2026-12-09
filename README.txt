@@ -21,3 +21,8 @@ This version does not require an internet connection and does not depend on CDNs
 - **Captures**: Captured pieces are marked with a green circle.
 
 Tip: To see the checkmate animation, try Fool's Mate: 1.f3 e5 2.g4 Qh4#
+
+Also: pls read the terms of service it can help you follow the rules Updated it 12/8/26
+
+
+Terms Of Service:
