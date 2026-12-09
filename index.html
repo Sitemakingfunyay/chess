@@ -291,122 +291,65 @@ function shatterKing(square){
 }
 
 /* ===== Computer Opponent (Randomized Top 3 Moves) ===== */
-/* ===== Computer Opponent (Level Based Beginner AI) ===== */
-
-let aiLevel="beginner";
-
-const VAL={
- p:100,
- n:320,
- b:330,
- r:500,
- q:900,
- k:0
-};
-
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
 function evaluate(b){
  let s=0;
- for(const k of Object.keys(b)){
-   const p=b[k];
-   const v=VAL[p[1]];
-   if(v)s+=p[0]==='w'?v:-v;
- }
+ for(const k of Object.keys(b)){const p=b[k];const v=VAL[p[1]];if(v)s+=p[0]==='w'?v:-v;}
  return s;
 }
-
 function applyMove(b,from,to){
  const nb=clone(b);
- const p=nb[from];
-
- delete nb[from];
+ const p=nb[from];delete nb[from];
+ if(p[1]==='p'&&to[0]!==from[0]&&!nb[to]){const capSq=to[0]+from[1];if(nb[capSq])delete nb[capSq];}
  nb[to]=p;
-
- if(p[1]==='p'&&(to[1]==='8'||to[1]==='1')){
-   nb[to]=p[0]+'q';
- }
-
+ if(p[1]==='p'&&(to[1]==='8'||to[1]==='1'))nb[to]=p[0]+'q';
  return nb;
 }
-
 function searchGenMoves(b,side){
- const oldBoard=board;
- const oldTurn=turn;
-
- board=b;
- turn=side;
-
- const moves=allLegal(side);
-
- board=oldBoard;
- turn=oldTurn;
-
- return moves;
+ const sb=board,st=turn,sep=enPassant;board=b;turn=side;enPassant=null;
+ const m=allLegal(side);
+ board=sb;turn=st;enPassant=sep;
+ return m;
 }
-
-function evalFor(side,b){
- const e=evaluate(b);
- return side==="w"?e:-e;
+function searchInCheck(b,side){
+ const sb=board,st=turn,sep=enPassant;board=b;turn=side;enPassant=null;
+ const c=inCheck(b,side);
+ board=sb;turn=st;enPassant=sep;
+ return c;
 }
-
-
+function evalFor(side,b){const e=evaluate(b);return side==='w'?e:-e;}
+/* Lightweight AI: choose the best 3 moves, assign probabilities,
+   limit each probability to 0%-60%, then randomly select a move. */
+function capProbs(ps,cap){
+ let p=ps.slice();
+ for(let it=0;it<50;it++){
+   let over=0;
+   for(let i=0;i<p.length;i++){if(p[i]>cap){over+=p[i]-cap;p[i]=cap;}}
+   if(over<=1e-9)break;
+   const room=p.map(v=>Math.max(0,cap-v));
+   const sb=room.reduce((a,b)=>a+b,0);
+   if(sb<=1e-9){for(let i=0;i<p.length;i++)p[i]=1/p.length;break;}
+   for(let i=0;i<p.length;i++)p[i]+=over*(room[i]/sb);
+ }
+ const s=p.reduce((a,b)=>a+b,0);
+ return p.map(v=>v/s);
+}
 function aiPickMove(){
-
  const moves=searchGenMoves(board,aiSide);
-
  if(!moves.length)return null;
-
-
- // 🟢 Beginner Level
- if(aiLevel==="beginner"){
-
-   // sometimes makes mistakes
-   if(Math.random()<0.45){
-     return moves[Math.floor(Math.random()*moves.length)];
-   }
-
-   const choices=moves
-    .map(m=>{
-      return {
-        mv:m,
-        score:evalFor(aiSide,applyMove(board,m[0],m[1]))
-      };
-    })
-    .sort((a,b)=>b.score-a.score)
-    .slice(0,6);
-
-   return choices[Math.floor(Math.random()*choices.length)].mv;
- }
-
-
- // 🟡 Normal Level
- if(aiLevel==="normal"){
-
-   const choices=moves
-    .map(m=>{
-      return {
-        mv:m,
-        score:evalFor(aiSide,applyMove(board,m[0],m[1]))
-      };
-    })
-    .sort((a,b)=>b.score-a.score)
-    .slice(0,3);
-
-   return choices[Math.floor(Math.random()*choices.length)].mv;
- }
-
-
- // 🔴 Hard Level
-
- return moves
- .map(m=>{
-   return {
-     mv:m,
-     score:evalFor(aiSide,applyMove(board,m[0],m[1]))
-   };
- })
- .sort((a,b)=>b.score-a.score)[0].mv;
-
+ const N=Math.min(3,moves.length);
+ const scored=moves.map(mv=>{const nb=applyMove(board,mv[0],mv[1]);return {mv,s:evalFor(aiSide,nb)};})
+   .sort((a,b)=>b.s-a.s);
+ const top=scored.slice(0,N);
+ const minS=top[N-1].s;
+ const ws=top.map(o=>Math.max(1,o.s-minS+1));
+ let ps=ws.map(w=>w/ws.reduce((a,b)=>a+b,0));
+ ps=capProbs(ps,0.6);
+ const r=Math.random();let acc=0;
+ for(let i=0;i<ps.length;i++){acc+=ps[i];if(r<acc)return top[i].mv;}
+ return top[N-1].mv;
 }
+function aiMove(){
  if(!running||window.__over||aiThinking)return;
  aiThinking=true;
  document.getElementById('message').textContent='AI is thinking…';
