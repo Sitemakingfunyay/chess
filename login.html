@@ -1,229 +1,111 @@
-```html
 <!doctype html>
-<html lang="en">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chess — Login</title>
+<title>Steak Chess - Login</title>
 
 <style>
-:root{
-  --green:#58cc02;
-  --green-dark:#46a302;
-  --blue:#1cb0f6;
-  --line:#e8e8e8;
-  --text:#3c3c3c;
-  --muted:#888;
-}
-
-*{box-sizing:border-box}
-
 body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  background:#fff;
-  color:var(--text);
-}
-
-.app{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-}
-
-.shell{
-  width:100%;
-  max-width:760px;
-  min-height:100vh;
-  border-left:1px solid #f0f0f0;
-  border-right:1px solid #f0f0f0;
-  display:flex;
-  flex-direction:column;
-}
-
-.topbar{
-  height:64px;
-  display:flex;
-  align-items:center;
-  padding:0 18px;
-  border-bottom:1px solid var(--line);
-  font-size:22px;
-  font-weight:900;
-}
-
-.main{
-  flex:1;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:25px;
+margin:0;
+min-height:100vh;
+display:grid;
+place-items:center;
+font-family:Arial;
+background:white;
 }
 
 .card{
-  width:100%;
-  max-width:420px;
-  border:2px solid var(--line);
-  border-radius:24px;
-  box-shadow:0 5px 0 #ececec;
-  padding:30px;
-  text-align:center;
-}
-
-.logo{
-  font-size:58px;
-  margin-bottom:10px;
+width:320px;
+padding:30px;
+border-radius:22px;
+border:2px solid #eee;
+box-shadow:0 5px 0 #ddd;
+text-align:center;
 }
 
 h1{
-  margin:0;
-  font-size:32px;
+color:#58cc02;
 }
 
-.sub{
-  margin:10px 0 28px;
-  color:var(--muted);
-  font-weight:700;
+input,button{
+width:100%;
+padding:14px;
+margin:8px 0;
+border-radius:12px;
+font-size:16px;
 }
 
 input{
-  width:100%;
-  height:54px;
-  border:2px solid #ddd;
-  border-radius:14px;
-  padding:0 16px;
-  font-size:16px;
-  margin-bottom:16px;
-  outline:none;
-}
-
-input:focus{
-  border-color:var(--green);
+border:2px solid #ddd;
 }
 
 button{
-  width:100%;
-  height:56px;
-  border:none;
-  border-radius:14px;
-  cursor:pointer;
-  font-size:17px;
-  font-weight:900;
-  background:var(--green);
-  color:white;
-  box-shadow:0 4px 0 var(--green-dark);
-}
-
-button:active{
-  transform:translateY(3px);
-  box-shadow:0 1px 0 var(--green-dark);
-}
-
-.links{
-  margin-top:22px;
-  display:flex;
-  justify-content:space-between;
-  font-weight:700;
-  font-size:14px;
-}
-
-.links a{
-  color:#777;
-  text-decoration:none;
-}
-
-.links a:hover{
-  color:var(--green);
-}
-
-.footer{
-  text-align:center;
-  padding:18px;
-  font-size:12px;
-  color:#999;
+border:0;
+background:#58cc02;
+color:white;
+font-weight:bold;
+cursor:pointer;
 }
 </style>
+
 </head>
 
 <body>
 
-<div class="app">
-
-<div class="shell">
-
-<div class="topbar">
-♟ Chess Login
-</div>
-
-<div class="main">
-
 <div class="card">
 
-<div class="logo">♟</div>
+<h1>♟ Steak Chess</h1>
 
-<h1>Welcome Back!</h1>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
 
-<div class="sub">
-Sign in to continue your chess journey.
-</div>
+<button onclick="login()">Login</button>
 
-<form id="loginForm">
-
-<input
-type="email"
-id="email"
-placeholder="Email"
-required>
-
-<input
-type="password"
-id="password"
-placeholder="Password"
-required>
-
-<button type="submit">
-LOG IN
-</button>
-
-</form>
-
-<div class="links">
-<a href="#">Forgot Password?</a>
-<a href="signup.html">Create Account</a>
-</div>
+<p id="msg"></p>
 
 </div>
 
-</div>
 
-<div class="footer">
-Learn by doing • Chess • Duolingo Style
-</div>
+<script type="module">
 
-</div>
+import { createClient } from 
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-</div>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit",function(e){
+const supabase=createClient(
+"https://gdkaqhzvijbitotjnwsf.supabase.co",
+"sb_publishable_hwroq0dkgB3YZVjG_g3SnA_Pl6ULgMe"
+);
 
-e.preventDefault();
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
 
-if(email===""||password===""){
-alert("Please fill in all fields.");
-return;
-}
+window.login=async function(){
 
-localStorage.setItem("loggedIn","true");
-localStorage.setItem("email",email);
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+
+let {data,error}=await supabase.auth.signInWithPassword({
+email,
+password
+});
+
+
+if(error){
+
+document.getElementById("msg").textContent=error.message;
+
+}else{
+
+localStorage.setItem("steakChessLoggedIn","true");
 
 window.location.href="index.html";
 
-});
+}
+
+}
+
+
 </script>
 
 </body>
 </html>
-```
