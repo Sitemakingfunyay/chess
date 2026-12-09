@@ -1,0 +1,250 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess — Sign Up</title>
+
+<style>
+:root{
+  --green:#58cc02;
+  --green-dark:#46a302;
+  --blue:#1cb0f6;
+  --line:#e8e8e8;
+  --text:#3c3c3c;
+  --muted:#888;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#fff;
+  color:var(--text);
+}
+
+.app{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+}
+
+.shell{
+  width:100%;
+  max-width:760px;
+  min-height:100vh;
+  border-left:1px solid #f0f0f0;
+  border-right:1px solid #f0f0f0;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar{
+  height:64px;
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  border-bottom:1px solid var(--line);
+  font-size:22px;
+  font-weight:900;
+}
+
+.main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+.card{
+  width:100%;
+  max-width:430px;
+  border:2px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 5px 0 #ececec;
+  padding:30px;
+  text-align:center;
+}
+
+.logo{
+  font-size:58px;
+  margin-bottom:10px;
+}
+
+h1{
+  margin:0;
+  font-size:32px;
+}
+
+.sub{
+  margin:10px 0 25px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+input{
+  width:100%;
+  height:54px;
+  margin-bottom:16px;
+  padding:0 16px;
+  border:2px solid #ddd;
+  border-radius:14px;
+  outline:none;
+  font-size:16px;
+}
+
+input:focus{
+  border-color:var(--green);
+}
+
+button{
+  width:100%;
+  height:56px;
+  border:none;
+  border-radius:14px;
+  background:var(--green);
+  color:white;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 4px 0 var(--green-dark);
+}
+
+button:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 var(--green-dark);
+}
+
+.links{
+  margin-top:22px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.links a{
+  color:#777;
+  text-decoration:none;
+}
+
+.links a:hover{
+  color:var(--green);
+}
+
+.footer{
+  text-align:center;
+  padding:18px;
+  font-size:12px;
+  color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="shell">
+
+<div class="topbar">
+♟ Chess Sign Up
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<div class="logo">♟</div>
+
+<h1>Create Account</h1>
+
+<div class="sub">
+Start learning chess today.
+</div>
+
+<form id="signupForm">
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<input
+type="password"
+id="confirm"
+placeholder="Confirm Password"
+required>
+
+<button type="submit">
+CREATE ACCOUNT
+</button>
+
+</form>
+
+<div class="links">
+Already have an account?
+<a href="login.html">Log In</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Learn by doing • Chess • Duolingo Style
+</div>
+
+</div>
+
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const username=document.getElementById("username").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirm").value;
+
+if(username===""||email===""||password===""||confirm===""){
+alert("Please complete every field.");
+return;
+}
+
+if(password!==confirm){
+alert("Passwords do not match.");
+return;
+}
+
+localStorage.setItem("username",username);
+localStorage.setItem("email",email);
+localStorage.setItem("password",password);
+localStorage.setItem("loggedIn","true");
+
+alert("Account created!");
+
+window.location.href="index.html";
+
+});
+</script>
+
+</body>
+</html>
+```
