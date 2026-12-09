@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess • Update Log</title>
+
+<style>
+:root{
+  --green:#58cc02;
+  --green-dark:#46a302;
+  --blue:#1cb0f6;
+  --text:#3c3c3c;
+  --border:#e8e8e8;
+  --bg:#ffffff;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#fff;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+.shell{
+    max-width:760px;
+    margin:auto;
+    min-height:100vh;
+    border-left:1px solid #efefef;
+    border-right:1px solid #efefef;
+}
+
+.topbar{
+    height:64px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 18px;
+    border-bottom:1px solid #ececec;
+    position:sticky;
+    top:0;
+    background:white;
+}
+
+.back{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    border:0;
+    background:transparent;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.back:hover{
+    background:#f3f3f3;
+}
+
+.title{
+    font-size:22px;
+    font-weight:900;
+}
+
+.content{
+    padding:20px;
+}
+
+.hero{
+    background:#58cc02;
+    color:white;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 5px 0 #46a302;
+    margin-bottom:24px;
+}
+
+.hero h1{
+    margin:0;
+    font-size:36px;
+}
+
+.hero p{
+    margin-top:10px;
+    font-weight:700;
+}
+
+.version{
+    display:inline-block;
+    background:white;
+    color:#58cc02;
+    font-weight:900;
+    padding:8px 14px;
+    border-radius:999px;
+    margin-top:16px;
+}
+
+.card{
+    background:white;
+    border:2px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 4px 0 #e8e8e8;
+}
+
+.card h2{
+    margin:0 0 12px;
+    color:var(--green);
+}
+
+ul{
+    margin:0;
+    padding-left:22px;
+}
+
+li{
+    margin:10px 0;
+    font-weight:600;
+}
+
+.badge{
+    display:inline-block;
+    background:#eaf8df;
+    color:#58cc02;
+    font-size:12px;
+    font-weight:900;
+    padding:4px 10px;
+    border-radius:999px;
+    margin-left:8px;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#888;
+    font-size:13px;
+}
+
+.footer a{
+    color:#888;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    color:#58cc02;
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<div class="topbar">
+<button class="back" onclick="history.back()">‹</button>
+<div class="title">Update Log</div>
+</div>
+
+<div class="content">
+
+<div class="hero">
+<h1>♟ Steak Chess</h1>
+<p>Latest improvements and new features.</p>
+<div class="version">Beta v1.0.0</div>
+</div>
+
+<div class="card">
+<h2>✨ New Features</h2>
+
+<ul>
+<li>Added account login and sign up.</li>
+<li>Added AI opponent.</li>
+<li>Added local multiplayer.</li>
+<li>Added animated chess pieces.</li>
+<li>Added king check effects.</li>
+<li>Added checkmate shatter animation.</li>
+<li>Added undo move button.</li>
+<li>Added start menu.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🐞 Bug Fixes</h2>
+
+<ul>
+<li>Improved AI move selection.</li>
+<li>Fixed several move validation bugs.</li>
+<li>Improved board performance.</li>
+<li>Better mobile support.</li>
+<li>General stability improvements.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🚀 Coming Soon <span class="badge">Planned</span></h2>
+
+<ul>
+<li>Player profiles.</li>
+<li>Online multiplayer.</li>
+<li>Friends list.</li>
+<li>Ranked mode.</li>
+<li>Daily puzzles.</li>
+<li>Achievements.</li>
+<li>Lessons.</li>
+<li>More AI difficulty levels.</li>
+<li>5D Chess mode.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>💬 Developer Notes</h2>
+
+<p>
+Thanks for playing the Steak Chess Beta!
+This project is still being actively developed.
+If you discover a bug or have an idea for a feature,
+please let us know.
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Steak Chess • Beta
+<br><br>
+
+<a href="index.html">Home</a> •
+<a href="login.html">Login</a> •
+<a href="signup.html">Sign Up</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
