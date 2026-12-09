@@ -1,23 +1,23 @@
-# 多邻国 Chess 离线版
+# Duolingo Chess Offline Edition
 
-双击 `国际象棋.html` 即可运行。
+Double-click `index.html` to run.
 
-文件结构：
-- 国际象棋.html：主程序（动画内嵌，无需外部资源）
-- assets/：棋子图片与棋盘素材
+File structure:
+- index.html: Main application (animations are built in; no external resources required)
+- assets/: Chess piece and board assets
 
-本版本不需要联网，不依赖 CDN、外部字体或在线脚本。
+This version does not require an internet connection and does not depend on CDNs, external fonts, or online scripts.
 
-## 功能说明
+## Features
 
-- **开局选择**：首次打开可选择「本地对弈（两人轮流）」或「机器对弈」。
-  - 机器对弈为初级（轻松随机）：
-    评估所有合法着法 → 取**最好的 3 个方案** → 按「对它的好处」给权重，
-    每个方案概率限制在 0%~60%、三者合计 100% → 用随机数抽一个走。
-    简单可击败，你执白先行。
-- **返回**：点左上角 « 可随时退出到开局选择界面（会中止 AI 思考）。
-- **王被将（裂纹动画）**：红色警示环脉冲 + 国王弹起颤抖 + 闪电裂纹描边。
-- **将杀碎裂（King Pop）**：8 块碎片飞散 + 红光闪爆 + 彩色粒子 + 棋盘震动。
-- **吃子**：被吃棋子被绿圈标记。
+- **Start selection**: On first launch, choose either "Local game (two players taking turns)" or "Play against the computer."
+  - Computer play is beginner-level (easy random):
+    Evaluate all legal moves → select the **best 3 moves** → weight them by "benefit to the computer,"
+    limit each move to a probability of 0%–60%, keep the three probabilities equal to 100%, then randomly choose one move.
+    The computer is easy to beat, and you play White first.
+- **Back**: Click the « button at the upper left to return to the start-selection screen at any time (and stop AI thinking).
+- **King in check (crack animation)**: Pulsing red warning ring + king spring and shake + lightning-crack outline.
+- **Checkmate shatter (King Pop)**: 8 flying pieces + red flash + colorful particles + board shake.
+- **Captures**: Captured pieces are marked with a green circle.
 
-提示：想看将杀动画，可走愚人将杀：1.f3 e5 2.g4 Qh4#
+Tip: To see the checkmate animation, try Fool's Mate: 1.f3 e5 2.g4 Qh4#
