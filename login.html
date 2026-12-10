@@ -1,111 +1,212 @@
+```html
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<title> Chess - Login</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess • Update Log</title>
 
 <style>
+:root{
+  --green:#58cc02;
+  --green-dark:#46a302;
+  --text:#3c3c3c;
+  --border:#e8e8e8;
+}
+
+*{box-sizing:border-box}
+
 body{
-margin:0;
-min-height:100vh;
-display:grid;
-place-items:center;
-font-family:Arial;
-background:white;
+    margin:0;
+    background:#fff;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+.shell{
+    max-width:760px;
+    margin:auto;
+    min-height:100vh;
+    border-left:1px solid #efefef;
+    border-right:1px solid #efefef;
+}
+
+.topbar{
+    height:64px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 18px;
+    border-bottom:1px solid #ececec;
+    background:#fff;
+    position:sticky;
+    top:0;
+}
+
+.back{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    cursor:pointer;
+    font-size:24px;
+}
+
+.back:hover{
+    background:#f3f3f3;
+}
+
+.title{
+    font-size:22px;
+    font-weight:900;
+}
+
+.content{
+    padding:20px;
+}
+
+.hero{
+    background:#58cc02;
+    color:white;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 5px 0 #46a302;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    margin:0;
+    font-size:36px;
+}
+
+.hero p{
+    margin:8px 0 0;
+    font-weight:700;
+}
+
+.version{
+    margin-top:16px;
+    display:inline-block;
+    background:white;
+    color:#58cc02;
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:900;
 }
 
 .card{
-width:320px;
-padding:30px;
-border-radius:22px;
-border:2px solid #eee;
-box-shadow:0 5px 0 #ddd;
-text-align:center;
+    background:white;
+    border:2px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 4px 0 #e8e8e8;
 }
 
-h1{
-color:#58cc02;
+.card h2{
+    margin:0;
+    color:#58cc02;
 }
 
-input,button{
-width:100%;
-padding:14px;
-margin:8px 0;
-border-radius:12px;
-font-size:16px;
+.date{
+    color:#888;
+    font-size:14px;
+    margin:6px 0 16px;
 }
 
-input{
-border:2px solid #ddd;
+ul{
+    margin:0;
+    padding-left:22px;
 }
 
-button{
-border:0;
-background:#58cc02;
-color:white;
-font-weight:bold;
-cursor:pointer;
+li{
+    margin:8px 0;
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#888;
+    font-size:13px;
+}
+
+.footer a{
+    color:#888;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    color:#58cc02;
 }
 </style>
-
 </head>
 
 <body>
 
-<div class="card">
+<div class="shell">
 
+<div class="topbar">
+<button class="back" onclick="history.back()">‹</button>
+<div class="title">Update Log</div>
+</div>
+
+<div class="content">
+
+<div class="hero">
 <h1>♟ Chess</h1>
+<p>Latest updates, fixes and upcoming features.</p>
+<div class="version">Latest Version: Beta v1.0.0</div>
+</div>
+<div class="card">
+<h2>v1.0.1</h2>
+<div class="date">Released: Today</div>
 
-<input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<ul>
+<li>Added ...</li>
+<li>Fixed ...</li>
+<li>Improved ...</li>
+</ul>
 
-<button onclick="login()">Login</button>
+</div>
+-->
+<div class="card">
+<h2>Beta v1.0.0</h2>
+<div class="date">Released: December 9, 2026</div>
 
-<p id="msg"></p>
+<ul>
+<li>Added account login and sign up.</li>
+<li>Added computer opponent.</li>
+<li>Added local multiplayer.</li>
+<li>Added king check animation.</li>
+<li>Added checkmate shatter effect.</li>
+<li>Added undo button.</li>
+<li>Added game mode selection.</li>
+<li>Improved mobile support.</li>
+<li>Various bug fixes and performance improvements.</li>
+</ul>
+
+</div>
+  
+</div>
+
+<div class="footer">
+
+© 2026 Chess
+
+<br><br>
+
+<a href="index.html">Home</a> •
+
+<a href="login.html">Login</a> •
+
+<a href="signup.html">Sign Up</a>
 
 </div>
 
-
-<script type="module">
-
-import { createClient } from 
-"https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
-
-
-const supabase=createClient(
-"https://gdkaqhzvijbitotjnwsf.supabase.co",
-"sb_publishable_hwroq0dkgB3YZVjG_g3SnA_Pl6ULgMe"
-);
-
-
-
-window.login=async function(){
-
-let email=document.getElementById("email").value;
-let password=document.getElementById("password").value;
-
-
-let {data,error}=await supabase.auth.signInWithPassword({
-email,
-password
-});
-
-
-if(error){
-
-document.getElementById("msg").textContent=error.message;
-
-}else{
-
-localStorage.setItem("steakChessLoggedIn","true");
-
-window.location.href="index.html";
-
-}
-
-}
-
-
-</script>
+</div>
 
 </body>
 </html>
+```
